@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081322"><title>Сумерки — онлайн-игра</title>
+<style>
+:root{--bg:#081322;--panel:#142741;--panel2:#1b3454;--blue:#293fd4;--red:#9f203b;--gold:#ffe45c;--text:#f5f6fb;--muted:#b4c0d2;--line:#405a7b}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#2b416b,#101e34 48%,#070e19);color:var(--text);font-family:Arial,sans-serif}header{text-align:center;padding:18px 12px 10px}header h1{font:clamp(25px,5vw,44px) Georgia,serif;letter-spacing:5px;margin:0;text-shadow:0 3px 18px #9b183b}header p{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin:7px 0}main{max-width:1100px;margin:auto;padding:10px 14px 35px}.screen{display:none}.screen.active{display:block}.panel{background:linear-gradient(145deg,#1a304d,#0c1a2d);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 40px #0005}h2{font:normal 25px Georgia,serif;letter-spacing:1px;margin:0 0 14px}.muted{color:var(--muted);line-height:1.5;font-size:14px}.field{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.field input{flex:1;min-width:180px}input,textarea{background:#081626;color:white;border:1px solid #48617f;border-radius:9px;padding:12px;font:inherit;width:100%}button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;font-size:15px;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.12)}button:disabled{opacity:.35;cursor:not-allowed}.primary{background:linear-gradient(135deg,#4058f0,#2433b7);color:white}.gold{background:var(--gold);color:#172039}.secondary{background:#29415f;color:white;border:1px solid #516b8d}.danger{background:#92213b;color:white}.ghost{background:transparent;border:1px solid #526987;color:white}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.roomcode{font-size:32px;letter-spacing:7px;color:var(--gold);font-weight:bold;text-align:center;padding:12px}.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:14px 0}.player{background:#0b1b2e;border:1px solid #3e5878;border-radius:11px;padding:12px}.player b{display:block}.player strong{color:var(--gold);font-size:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.round{font:24px Georgia,serif;letter-spacing:2px}.board{display:grid;grid-template-columns:minmax(130px,2fr) repeat(5,minmax(55px,1fr));gap:7px}.topic,.cell{min-height:85px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;border:1px solid #536fa0}.topic{background:linear-gradient(145deg,#354cdd,#1d2cae);font: bold clamp(12px,1.5vw,19px) Georgia,serif}.cell{background:linear-gradient(145deg,#3046db,#1c2cac);color:var(--gold);font-size:clamp(20px,3vw,32px);font-weight:800}.cell.used{background:#17263b;color:#61718a;border-color:#2d405b}.cell.mine{outline:2px solid var(--gold)}.hint{margin:14px 0;color:var(--muted);font-size:14px}.question{font:clamp(23px,4vw,36px)/1.35 Georgia,serif;text-align:center;margin:20px auto;max-width:780px}.qmeta{text-align:center;color:var(--gold);letter-spacing:2px;font-size:12px;text-transform:uppercase}.question-image{max-width:560px;margin:15px auto;text-align:center}.question-image img{max-width:100%;max-height:280px;border-radius:13px;border:1px solid #637da2}.fragment{width:210px;height:155px;overflow:hidden;margin:auto;border-radius:13px;border:2px solid #8296b5}.fragment img{width:100%;height:100%;object-fit:cover;transform:scale(2.2);transform-origin:var(--cx) var(--cy)}.answer{display:none;background:#091827;border:1px solid #6c819f;border-radius:12px;padding:17px;margin:15px 0;text-align:center;font-size:20px;line-height:1.45}.answer.show{display:block}.buzz{font-size:clamp(18px,3vw,24px);padding:18px 30px;min-width:210px}.center{text-align:center}.status{min-height:24px;color:#c4d1e3;text-align:center}.scoreline{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:#0b1b2e;border-radius:9px;margin:6px 0}.scoreline strong{color:var(--gold)}.finalgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0}.finalcard{background:#0b1b2e;border:1px solid #405a7b;border-radius:12px;padding:13px}.finalcard label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}.finalcard textarea{min-height:75px;resize:vertical}.finalcard .judgement{display:flex;gap:6px;margin-top:8px}.finalcard .judgement button{flex:1;padding:9px 5px;font-size:13px}.pill{display:inline-block;background:#213c5d;border:1px solid #4a6788;border-radius:99px;padding:5px 9px;color:#d7e4f4;font-size:12px}.music{background:#091827;padding:12px;border-radius:12px}.music a{color:var(--gold)}.small{font-size:12px;color:var(--muted)}@media(max-width:650px){main{padding:7px 8px 25px}.panel{padding:15px}.board{grid-template-columns:minmax(88px,1.5fr) repeat(5,minmax(40px,1fr));gap:4px}.topic,.cell{min-height:66px;padding:4px;border-radius:8px}.topic{font-size:10px}.cell{font-size:17px}.roomcode{font-size:27px}.round{font-size:20px}}
+</style></head><body><header><h1>СУМЕРКИ</h1><p>онлайн · каждый играет со своего телефона</p></header><main>
+<section id="home" class="screen active"><div class="panel"><h2>Игровая комната</h2><p class="muted">Создай новую комнату или присоединись к друзьям по коду. У каждого игрока будет собственный экран. Ведущего нет.</p><div class="field"><input id="playerName" maxlength="18" placeholder="Твоё имя"></div><div class="actions"><button class="primary" id="createRoom">Создать комнату</button><input id="roomInput" maxlength="6" placeholder="Код комнаты" style="max-width:180px;text-transform:uppercase"><button class="secondary" id="joinRoom">Войти по коду</button></div><p class="small" id="homeStatus">Для подключения нужен интернет.</p></div></section>
+<section id="lobby" class="screen"><div class="panel center"><h2>Комната создана!</h2><p class="muted">Отправь друзьям этот код. Они должны открыть эту же страницу на своих телефонах.</p><div class="roomcode" id="roomCodeDisplay"></div><button class="secondary" id="copyCode">Скопировать код</button><div class="players" id="lobbyPlayers"></div><p class="hint" id="lobbyHint">Ожидаем игроков…</p><button class="primary" id="startGame">Начать игру</button><button class="ghost" id="leaveLobby">Выйти из комнаты</button></div></section>
+<section id="game" class="screen"><div class="top"><div class="round" id="roundTitle">РАУНД 1</div><span class="pill" id="roomPill"></span></div><div class="players" id="scorePlayers"></div><div class="panel"><div class="center"><p class="hint" id="turnHint"></p></div><div class="board" id="board"></div><p class="hint" id="boardHint"></p><div class="center"><button class="gold hidden" id="nextRound">Следующий раунд →</button></div></div></section>
+<section id="questionScreen" class="screen"><div class="panel"><div class="qmeta" id="qMeta"></div><div class="question" id="qText"></div><div id="qMedia" class="question-image"></div><div class="answer" id="qAnswer"></div><div class="status" id="qStatus"></div><div class="center" id="qAction"></div><div class="actions" style="justify-content:center"><button class="ghost" id="backBoard">К игровому полю</button></div></div></section>
+<section id="final" class="screen"><div class="panel"><div class="round">СУПЕРФИНАЛ</div><p class="muted">Каждый делает ставку и вводит ответ на своём телефоне. Когда все отправят ответы, правильный ответ откроется всем. Затем каждый сам оценивает свой ответ.</p><div class="question" id="finalQ"></div><div class="finalgrid" id="finalInputs"></div><div class="center"><button class="primary" id="submitFinal">Зафиксировать мою ставку и ответ</button></div><p class="status" id="finalStatus"></p><div class="answer" id="finalAnswer"></div><div class="center hidden" id="selfJudge"><p>Твой ответ верный?</p><button class="gold" id="finalCorrect">Да, верно</button> <button class="danger" id="finalWrong">Нет, неверно</button></div><div id="finalScores"></div><div class="center"><button class="primary hidden" id="finishGame">Показать результаты</button></div></div></section>
+<section id="results" class="screen"><div class="panel"><div class="round">ИТОГИ ИГРЫ</div><h2>Победитель определён</h2><div id="resultList"></div><button class="primary" id="newGame">В новую игру</button></div></section>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getDatabase, ref, get, set, onValue, runTransaction, update, remove } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js';
+
+// ВСТАВЬ СЮДА настройки своего Firebase-проекта (инструкция приложена отдельно).
+const firebaseConfig = {
+  apiKey: "AIzaSyBAv3MMsynK0LKl9Pn9ptlas75jbeTq8QQ",
+  authDomain: "twilight-party.firebaseapp.com",
+  databaseURL: "https://twilight-party-default-rtdb.europe-west1.firebasedatabase.app/",
+  projectId: "twilight-party",
+  storageBucket: "twilight-party.firebasestorage.app",
+  messagingSenderId: "331614308716",
+  appId: "1:331614308716:web:2dbe9a89e9246605ae0b49",
+  measurementId: "G-4DP5JC34WN"
+};
+const rounds = [
+[
+["Семейство Калленов",[
+["Как зовут вампира, который стал приёмным отцом Эдварда?","Карлайл Каллен"],
+["Как зовут жену Карлайла?","Эсме Каллен"],
+["Кто из сестёр Калленов обладает даром предвидения?","Элис Каллен"],
+["Какую фамилию носит Розали до превращения?","Хейл"],
+["Кто из Калленов умеет читать мысли?","Эдвард Каллен"]]],
+["Белла и Эдвард",[
+["В каком городе начинается история Беллы после переезда к отцу?","Форкс"],
+["Как зовут отца Беллы?","Чарли Свон"],
+["Как называется школа, в которой учатся Белла и Эдвард?","Форксская старшая школа (Forks High School)"],
+["Какую особенность Эдвард не может прочитать в мыслях Беллы?","Её мысли — он не может читать её сознание"],
+["Как звали Эдварда до превращения в вампира?","Эдвард Энтони Мейсен (Edward Anthony Masen)"]]],
+["Волчья стая",[
+["Как зовут друга Беллы, который превращается в оборотня?","Джейкоб Блэк"],
+["Как называется племя, к которому принадлежит Джейкоб?","Квилеты"],
+["Какую форму принимают оборотни из стаи?","Форму огромных волков"],
+["Кто становится альфой стаи после разрыва с Сэмом?","Джейкоб Блэк"],
+["Как зовут отца Джейкоба?","Билли Блэк"]]],
+["Места и предметы",[
+["В каком штате находится Форкс?","Вашингтон"],
+["Как называется город, где живёт семья Вольтури?","Вольтерра"],
+["Какой автомобиль водит Эдвард в первой части?","Серебристый Volvo C30"],
+["Какой подарок Белла получает на восемнадцатилетие в «Новолунии»?","Фотоальбом (и праздник заканчивается порезом о бумагу)"],
+["Как называется остров, на котором Белла и Эдвард проводят медовый месяц?","Остров Эсме"]]],
+["Узнай персонажа по фрагменту",[
+["Кто изображён в центре семейного портрета Калленов?","Эдвард Каллен",{type:"photo",src:"https://twilightsingapore.wordpress.com/wp-content/uploads/2009/02/the-cullens.jpg",cx:"50%",cy:"45%"}],
+["Кто из сестёр Калленов изображена слева от Эдварда на семейном портрете?","Элис Каллен",{type:"photo",src:"https://twilightsingapore.wordpress.com/wp-content/uploads/2009/02/the-cullens.jpg",cx:"16%",cy:"48%"}],
+["Кто изображён на этом фрагменте семейного портрета?","Один из членов семьи Калленов; засчитывайте имя персонажа, которого игрок узнает по кадру." ,{type:"photo",src:"https://twilightsingapore.wordpress.com/wp-content/uploads/2009/02/the-cullens.jpg",cx:"72%",cy:"45%"}],
+["Кто изображён рядом с Эдвардом в этом лесном кадре?","Белла Свон",{type:"photo",src:"https://hips.hearstapps.com/hmg-prod/images/twilight-edward-bella-1508771223-651f10429065b.jpg?crop=0.7469107551487414xw%3A1xh%3Bcenter%2Ctop&resize=1200%3A%2A",cx:"75%",cy:"48%"}],
+["Кто из главных героев изображён в этом кадре вместе с Беллой?","Эдвард Каллен",{type:"photo",src:"https://avatars.mds.yandex.net/get-kinopoisk-image/1773646/5477ceb7-2afb-456f-8840-7460cdf3c6b1/1920x",cx:"75%",cy:"48%"}]]]
+],
+[
+["«Сумерки»",[
+["Как Белла объясняет своё решение переехать в Форкс?","Чтобы дать матери возможность путешествовать с Филом"],
+["Какой школьный предмет Белла посещает вместе с Эдвардом, когда они впервые разговаривают?","Биология"],
+["Как зовут учителя биологии?","Мистер Баннер"],
+["Что Эдвард делает, чтобы спасти Беллу от фургона?","Останавливает фургон рукой"],
+["Куда Эдвард и Белла отправляются на свидание в Порт-Анджелесе?","В ресторан (после того, как Эдвард спасает её от нападавших)"]]],
+["«Новолуние»",[
+["Какой праздник становится причиной ранения Беллы у Калленов?","Её восемнадцатилетие"],
+["Что Эдвард говорит Белле перед тем, как покинуть Форкс?","Что он больше её не любит (чтобы она отпустила его)"],
+["Как Белла ощущает присутствие Эдварда после его ухода?","В опасных ситуациях ей слышится его голос / возникают видения"],
+["Кто отправляется в Италию вместе с Беллой, чтобы остановить Эдварда?","Элис Каллен"],
+["Почему Эдвард отправляется в Вольтерру?","Он думает, что Белла погибла, и хочет заставить Вольтури убить его"]]],
+["«Затмение»",[
+["Кто создаёт армию новорождённых вампиров в Сиэтле?","Виктория"],
+["Зачем Виктория создаёт армию новорождённых?","Чтобы отомстить Эдварду, убив Беллу"],
+["Кто помогает Калленам в борьбе с новорождёнными?","Волчья стая квилетов"],
+["Как зовут вампира, которого Виктория использует как помощника?","Райли Бирс"],
+["Кому Белла говорит «да» в конце фильма/книги, соглашаясь на свадьбу?","Эдварду"]]],
+["«Рассвет»",[
+["Где проходит свадьба Беллы и Эдварда?","В доме Калленов, на лесной поляне"],
+["Какую фамилию получает Белла после свадьбы?","Каллен"],
+["Как называется медовый месяц Беллы и Эдварда?","Они проводят его на острове Эсме"],
+["Что происходит с Беллой во время беременности?","Её здоровье быстро ухудшается из-за роста гибрида"],
+["Кто помогает Белле пережить превращение после родов?","Эдвард вводит ей свой яд, чтобы превратить её в вампира"]]],
+["Вольтури и другие вампиры",[
+["Как зовут вампира-охранника Вольтури, способного лишать чувств?","Алек"],
+["Какой дар у Челси из свиты Вольтури?","Она влияет на эмоциональные связи между людьми"],
+["Кто из Вольтури способен видеть истинную природу даров?","Аро"],
+["Как зовут вампира, который умеет управлять электричеством?","В каноне саги такого персонажа нет; вопрос с подвохом — такого дара не показано."],
+["Как называется закон, который вампиры обязаны соблюдать, скрываясь от людей?","Сохранять тайну существования вампиров"]]]
+],
+[
+["Дары и способности",[
+["Какой дар у Элис?","Она видит возможные варианты будущего"],
+["Какой дар у Джаспера?","Он чувствует и может менять эмоции окружающих"],
+["Какой дар у Беллы после превращения?","Ментальный щит, защищающий её и тех, кого она прикрывает"],
+["Какой дар у Ренесми?","Она передаёт мысли и воспоминания прикосновением"],
+["Чем необычен дар Бенджамина из египетского клана?","Он управляет природными стихиями"]]],
+["Законы мира",[
+["Что происходит с вампиром на солнце в мире «Сумерек»?","Его кожа начинает сверкать, словно бриллианты"],
+["Как можно окончательно уничтожить вампира?","Разорвать на части и сжечь"],
+["Почему новорождённые вампиры особенно опасны?","У них огромная физическая сила и мало самоконтроля"],
+["Что отличает полукровку Ренесми от обычного вампира?","Она растёт, у неё бьётся сердце и она питается и человеческой пищей, и кровью"],
+["Какой тип крови выбирают Каллены?","Животную кровь"]]],
+["Цитаты и сцены",[
+["Кто произносит фразу о том, что лев влюбился в ягнёнка?","Эдвард"],
+["В какой части Белла впервые узнаёт, что Эдвард — вампир?","В «Сумерках»"],
+["Какой предмет Эдвард играет Белле на пианино?","Колыбельную Беллы"],
+["В какой части Белла впервые видит, как Эдвард сверкает на солнце?","В «Сумерках»"],
+["Как называется свадебная песня Беллы и Эдварда в фильме «Рассвет. Часть 1»?","Flightless Bird, American Mouth — Iron & Wine"]]],
+["Саундтрек: угадай мелодию",[
+["Какая группа исполняет «Supermassive Black Hole» — трек, звучащий во время бейсбольной сцены?","Muse",{type:"music",song:"Supermassive Black Hole — Muse"}],
+["Кто исполняет песню «Decode», главную музыкальную тему первого фильма?","Paramore",{type:"music",song:"Decode — Paramore"}],
+["Какая певица исполняет «A Thousand Years», связанную с историей Беллы и Эдварда?","Christina Perri",{type:"music",song:"A Thousand Years — Christina Perri"}],
+["Кто исполняет «Flightless Bird, American Mouth», звучащую на балу/в финальной романтической сцене первого фильма?","Iron & Wine",{type:"music",song:"Flightless Bird, American Mouth — Iron & Wine"}],
+["Какая группа исполняет «Meet Me on the Equinox» из саундтрека «Новолуния»?","Death Cab for Cutie",{type:"music",song:"Meet Me on the Equinox — Death Cab for Cutie"}]] ],
+["Сложные детали",[
+["Кто превращает Беллу в вампира?","Эдвард Каллен"],
+["Какой дар помогает Эдварду понять, что Белла видит его во сне?","У Эдварда нет такого отдельного дара; он читает мысли других, но не мысли Беллы."],
+["Кто из оборотней первым узнаёт о беременности Беллы?","Джейкоб"],
+["Как зовут мать Беллы?","Рене Дуайер"],
+["Какое второе имя у Ренесми?","Карли — в честь Карлайла и Чарли"]]]
+]
+];
+const finalQuestion={q:'В финале «Рассвета» Аро получает возможность прикоснуться к Ренесми и увидеть её воспоминания. Почему это меняет его отношение к происходящему?',a:'Аро сам видит воспоминания Ренесми и понимает, что она не бессмертный ребёнок, а растущий гибрид. Значит, она не нарушает запрет Вольтури на создание бессмертных детей.'};
+const $=id=>document.getElementById(id);let app,auth,db,uid,roomCode,roomRef,unsubscribe=null,state=null,myName='',myPlayerId=null,localFinalSent=false;
+const status=(id,msg)=>$(id).textContent=msg;
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeCode(){return Array.from({length:6},()=> 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('')}
+function configured(){return firebaseConfig.apiKey!=='PASTE_API_KEY'&&firebaseConfig.databaseURL!=='PASTE_DATABASE_URL'&&firebaseConfig.projectId!=='PASTE_PROJECT_ID'}
+async function connect(){if(!configured())throw Error('Сначала нужно подключить Firebase. Открой инструкцию SETUP_FIREBASE.txt.');if(!app){app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app)}if(!auth.currentUser){await signInAnonymously(auth)}uid=auth.currentUser.uid}
+async function createRoom(){myName=$('playerName').value.trim();if(!myName)return status('homeStatus','Введи своё имя.');try{status('homeStatus','Подключаемся…');await connect();let code,created=false;for(let i=0;i<8&&!created;i++){code=makeCode();const r=ref(db,'rooms/'+code);const tx=await runTransaction(r,current=>current===null?{status:'lobby',createdAt:Date.now(),round:0,pickerIndex:0,players:{[uid]:{id:uid,name:myName,score:0,joinedAt:Date.now()}},used:{},question:null,final:null}:undefined);created=tx.committed}if(!created)throw Error('Не удалось создать комнату. Попробуй ещё раз.');await enterRoom(code); }catch(e){status('homeStatus',e.message)}}
+async function joinRoom(){myName=$('playerName').value.trim();const code=$('roomInput').value.trim().toUpperCase();if(!myName||!code)return status('homeStatus','Введи имя и код комнаты.');try{status('homeStatus','Подключаемся…');await connect();const r=ref(db,'rooms/'+code);const snap=await get(r);if(!snap.exists())throw Error('Комната не найдена. Проверь код.');const s=snap.val();if(s.status!=='lobby')throw Error('Игра уже началась.');if(Object.keys(s.players||{}).length>=8)throw Error('В комнате уже 8 игроков.');await runTransaction(r,cur=>{if(!cur||cur.status!=='lobby'||cur.players?.[uid])return;cur.players=cur.players||{};if(Object.keys(cur.players).length>=8)return;cur.players[uid]={id:uid,name:myName,score:0,joinedAt:Date.now()};return cur});await enterRoom(code)}catch(e){status('homeStatus',e.message)}}
+async function enterRoom(code){roomCode=code;roomRef=ref(db,'rooms/'+code);myPlayerId=uid; if(unsubscribe)unsubscribe();unsubscribe=onValue(roomRef,snap=>{if(!snap.exists()){status('homeStatus','Комната закрыта или удалена.');show('home');return}state=snap.val();render() },err=>alert('Ошибка синхронизации: '+err.message));}
+function players(){return Object.values(state?.players||{}).sort((a,b)=>a.joinedAt-b.joinedAt)}
+function me(){return state?.players?.[uid]}
+function render(){if(!state)return;$('roomPill').textContent='КОМНАТА '+roomCode;if(state.status==='lobby'){show('lobby');$('roomCodeDisplay').textContent=roomCode;$('lobbyPlayers').innerHTML=players().map(p=>`<div class="player"><b>${esc(p.name)} ${p.id===uid?'(ты)':''}</b><span class="small">Готовится к игре</span></div>`).join('');$('startGame').disabled=players().length<2;status('lobbyHint',players().length<2?'Нужно минимум 2 игрока. Поделись кодом комнаты.':'Игроков достаточно! Любой участник может начать игру.');return}
+ if(state.status==='board'){show('game');renderBoard();return}if(state.status==='question'){show('questionScreen');renderQuestion();return}if(state.status==='final'){show('final');renderFinal();return}if(state.status==='results'){show('results');renderResults()}}
+function renderScores(){ $('scorePlayers').innerHTML=players().map(p=>`<div class="player"><b>${esc(p.name)} ${p.id===uid?'(ты)':''}</b><strong>${p.score||0}</strong></div>`).join('')}
+function renderBoard(){renderScores();const r=state.round||0;$('roundTitle').textContent='РАУНД '+(r+1);const ps=players(),picker=ps[(state.pickerIndex||0)%ps.length];status('turnHint',picker?.id===uid?'Твой выбор: выбери тему и стоимость вопроса.':'Выбирает вопрос: '+(picker?.name||'—'));$('board').innerHTML='';rounds[r].forEach((topic,ti)=>{let t=document.createElement('div');t.className='topic';t.textContent=topic[0];$('board').append(t);topic[1].forEach((qa,qi)=>{const key=ti+'_'+qi,done=!!state.used?.[r]?.[key];let b=document.createElement('button');b.className='cell'+(done?' used':'')+(picker?.id===uid&&!done?' mine':'');b.textContent=done?'✓':(qi+1)*100;b.disabled=done||picker?.id!==uid;b.onclick=()=>chooseQuestion(ti,qi);$('board').append(b)})});const all=rounds[r].every((t,ti)=>t[1].every((q,qi)=>!!state.used?.[r]?.[ti+'_'+qi]));$('nextRound').classList.toggle('hidden',!all);$('nextRound').textContent=r===2?'Перейти к суперфиналу →':'Перейти к раунду '+(r+2)+' →';status('boardHint',all?'Раунд завершён. Можно переходить дальше.':'Вопросы, отмеченные галочкой, уже сыграны.')}
+async function startGame(){await update(roomRef,{status:'board',round:0,pickerIndex:0,used:{},question:null})}
+async function chooseQuestion(ti,qi){const r=state.round,qa=rounds[r][ti][1][qi],key=ti+'_'+qi;const tx=await runTransaction(roomRef,s=>{if(!s||s.status!=='board')return;const ps=Object.values(s.players||{}).sort((a,b)=>a.joinedAt-b.joinedAt);if(ps[(s.pickerIndex||0)%ps.length]?.id!==uid)return;if(s.used?.[r]?.[key])return;s.status='question';s.question={round:r,ti,qi,key,points:(qi+1)*100,q:qa[0],a:qa[1],media:qa[2]||null,chooser:uid,turnOwner:null,tried:{},revealedFor:null};return s});if(!tx.committed)status('boardHint','Кто-то уже выбрал вопрос. Поле обновлено.')}
+function renderQuestion(){const q=state.question;if(!q)return; $('qMeta').textContent=rounds[q.round][q.ti][0]+' · '+q.points+' очков';$('qText').textContent=q.q;const answerVisible=q.revealedFor===uid;$('qAnswer').classList.toggle('show',answerVisible);$('qAnswer').textContent=answerVisible?'Правильный ответ: '+q.a:'';let media='';if(q.media?.type==='photo')media=`<div class="fragment" style="--cx:${q.media.cx};--cy:${q.media.cy}"><img src="${q.media.src}" alt="Фрагмент из Сумерек"></div><p class="small">Назови персонажа по фрагменту кадра.</p>`;if(q.media?.type==='music')media=`<div class="music"><b>Музыкальный вопрос</b><p>${esc(q.media.song)}</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q.media.song+' Twilight soundtrack official audio')}">Найти трек для прослушивания ↗</a><p class="small">Включите фрагмент песни на любом устройстве. Не закрывайте игру.</p></div>`;$('qMedia').innerHTML=media;
+ const owner=q.turnOwner,hasTried=!!q.tried?.[uid],action=$('qAction');action.innerHTML='';let msg='';if(owner===uid&&q.revealedFor===uid){msg='Правильный ответ показан только тебе. Оцени свой ответ.'}else if(owner){msg=owner===uid?'Ты получил право ответа! Ответь вслух, затем открой ответ только на своём телефоне.':(state.players?.[owner]?.name||'Игрок')+' отвечает и проверяет свой ответ. Остальные пока ждут.'}else if(hasTried){msg='Ты уже пропустил этот вопрос. Ждём остальных игроков.'}else{msg='Кто первым нажмёт кнопку, тот получает право ответа.'}
+ status('qStatus',msg);if(!owner&&!q.revealed&&!hasTried){let b=document.createElement('button');b.className='gold buzz';b.textContent='ОТВЕТИТЬ';b.onclick=buzz;action.append(b)}else if(owner===uid&&q.revealedFor!==uid){let b=document.createElement('button');b.className='primary';b.textContent='Посмотреть правильный ответ';b.onclick=reveal;action.append(b);let pass=document.createElement('button');pass.className='secondary';pass.textContent='Пас';pass.onclick=passTurn;action.append(pass)}else if(q.revealedFor===uid&&owner===uid){let yes=document.createElement('button');yes.className='gold';yes.textContent='Я ответил правильно';yes.onclick=()=>selfJudge(true);let no=document.createElement('button');no.className='danger';no.textContent='Я ответил неправильно';no.onclick=()=>selfJudge(false);action.append(yes,no)}else if(!owner&&!players().some(p=>!q.tried?.[p.id])){let b=document.createElement('button');b.className='secondary';b.textContent='Завершить вопрос';b.onclick=completeNoAnswer;action.append(b)} }
+async function buzz(){const tx=await runTransaction(roomRef,s=>{if(!s||s.status!=='question'||!s.question||s.question.turnOwner||s.question.revealedFor||s.question.tried?.[uid])return;s.question.turnOwner=uid;return s});if(!tx.committed)status('qStatus','Кто-то успел нажать раньше тебя!')}
+async function reveal(){await runTransaction(roomRef,s=>{if(!s||s.status!=='question'||s.question?.turnOwner!==uid||s.question.revealedFor===uid)return;s.question.revealedFor=uid;return s})}
+async function passTurn(){await runTransaction(roomRef,s=>{if(!s||s.status!=='question'||s.question?.turnOwner!==uid||s.question.revealedFor===uid)return;s.question.tried=s.question.tried||{};s.question.tried[uid]=true;s.question.turnOwner=null;return s})}
+async function selfJudge(correct){await runTransaction(roomRef,s=>{if(!s||s.status!=='question'||s.question?.turnOwner!==uid||s.question.revealedFor!==uid)return;const q=s.question;if(correct){s.players[uid].score=(s.players[uid].score||0)+q.points;s.used=s.used||{};s.used[s.round]=s.used[s.round]||{};s.used[s.round][q.key]=true;s.pickerIndex=((s.pickerIndex||0)+1)%Object.keys(s.players).length;s.question=null;s.status='board'}else{q.tried=q.tried||{};q.tried[uid]=true;q.turnOwner=null;q.revealedFor=null;}return s})}
+async function completeNoAnswer(){await runTransaction(roomRef,s=>{if(!s||s.status!=='question'||s.question.turnOwner||s.question.revealedFor)return;const ps=Object.values(s.players||{});if(!ps.every(p=>s.question.tried?.[p.id]))return;s.used=s.used||{};s.used[s.round]=s.used[s.round]||{};s.used[s.round][s.question.key]=true;s.pickerIndex=((s.pickerIndex||0)+1)%ps.length;s.question=null;s.status='board';return s})}
+async function backBoard(){if(!state?.question)return;alert('Вернуться к полю можно после того, как вопрос будет оценён или все игроки пропустят его.')}
+async function nextRound(){const r=state.round;if(r<2){await update(roomRef,{status:'board',round:r+1,question:null})}else{await update(roomRef,{status:'final',question:null,final:{submitted:{},judged:{},revealed:false}})}}
+function renderFinal(){const f=state.final||{submitted:{},judged:{}};$('finalQ').textContent=finalQuestion.q;const submitted=f.submitted||{},all=players().every(p=>submitted[p.id]);if(!all){$('finalInputs').innerHTML=`<div class="finalcard"><b>${esc(me()?.name||'Игрок')} · ${me()?.score||0} очков</b><label>Твоя ставка (0–${me()?.score||0})</label><input id="myBet" type="number" min="0" max="${me()?.score||0}" value="0"><label>Твой ответ</label><textarea id="myFinalAnswer" placeholder="Напиши ответ..."></textarea><p class="small">После отправки изменить ответ и ставку нельзя.</p></div>`;$('submitFinal').disabled=!!submitted[uid];$('submitFinal').classList.toggle('hidden',!!submitted[uid]);status('finalStatus',`Ответы отправили ${Object.keys(submitted).length} из ${players().length}.`);$('finalAnswer').classList.remove('show');$('selfJudge').classList.add('hidden');$('finalScores').innerHTML=players().map(p=>`<div class="scoreline"><span>${esc(p.name)}</span><strong>${submitted[p.id]?'Ответ зафиксирован':'Думает…'}</strong></div>`).join('');$('finishGame').classList.add('hidden')}else{$('finalInputs').innerHTML=players().map(p=>`<div class="finalcard"><b>${esc(p.name)}</b><p class="small">Ответ отправлен · ставка ${submitted[p.id].bet}</p></div>`).join('');$('submitFinal').classList.add('hidden');if(!f.revealed){$('finalAnswer').classList.remove('show');status('finalStatus','Все ответы зафиксированы. Можно открыть правильный ответ.');let b=document.createElement('button');b.className='gold';b.textContent='Открыть правильный ответ';b.onclick=revealFinalAnswer;$('finalInputs').append(b)}else{$('finalAnswer').textContent='Правильный ответ: '+finalQuestion.a;$('finalAnswer').classList.add('show');$('selfJudge').classList.toggle('hidden',!!f.judged?.[uid]);if(!f.judged?.[uid])status('finalStatus','Оцени свой ответ.');else status('finalStatus','Твой результат зафиксирован. Ждём остальных.');$('finalScores').innerHTML=players().map(p=>`<div class="scoreline"><span>${esc(p.name)}</span><strong>${f.judged?.[p.id]?'Оценил ответ':'Ожидает оценки'}</strong></div>`).join('');$('finishGame').classList.toggle('hidden',!players().every(p=>f.judged?.[p.id]))}}}
+async function submitFinal(){const bet=Number($('myBet').value),answer=$('myFinalAnswer').value.trim(),score=me()?.score||0;if(!Number.isInteger(bet)||bet<0||bet>score){alert('Ставка должна быть целым числом от 0 до '+score);return}if(!answer){alert('Введи свой ответ.');return}await runTransaction(roomRef,s=>{if(!s||s.status!=='final'||s.final?.submitted?.[uid])return;s.final=s.final||{submitted:{},judged:{},revealed:false};s.final.submitted=s.final.submitted||{};s.final.submitted[uid]={bet,answer};return s})}
+async function revealFinalAnswer(){await runTransaction(roomRef,s=>{if(!s||s.status!=='final'||s.final.revealed)return;const ps=Object.values(s.players||{});if(!ps.every(p=>s.final.submitted?.[p.id]))return;s.final.revealed=true;return s})}
+async function finalJudge(correct){await runTransaction(roomRef,s=>{if(!s||s.status!=='final'||!s.final?.revealed||s.final.judged?.[uid])return;const bet=s.final.submitted[uid].bet;s.players[uid].score=(s.players[uid].score||0)+(correct?bet:-bet);s.final.judged=s.final.judged||{};s.final.judged[uid]=correct;return s})}
+async function finishGame(){await update(roomRef,{status:'results'})}
+function renderResults(){const sorted=players().sort((a,b)=>(b.score||0)-(a.score||0));$('resultList').innerHTML=sorted.map((p,i)=>`<div class="scoreline"><span>${i+1}. ${esc(p.name)}</span><strong>${p.score||0} очков</strong></div>`).join('')}
+async function leave(){if(unsubscribe)unsubscribe();show('home');roomCode=null;state=null}
+$('createRoom').onclick=createRoom;$('joinRoom').onclick=joinRoom;$('startGame').onclick=startGame;$('copyCode').onclick=()=>navigator.clipboard?.writeText(roomCode);$('leaveLobby').onclick=leave;$('nextRound').onclick=nextRound;$('backBoard').onclick=backBoard;$('submitFinal').onclick=submitFinal;$('finalCorrect').onclick=()=>finalJudge(true);$('finalWrong').onclick=()=>finalJudge(false);$('finishGame').onclick=finishGame;$('newGame').onclick=leave;
+</script></body></html>
